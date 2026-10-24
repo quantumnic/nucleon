@@ -39,7 +39,8 @@ Light nuclei (D, T, ³He) can fuse at extreme temperatures (>100 million K), rel
 ## 🚀 Quick Start
 
 ```bash
-pip install nucleon   # or: pip install -e ".[dev]"
+pip install git+https://github.com/quantumnic/nucleon.git   # or from a clone: pip install -e ".[dev]"
+# note: "pip install nucleon" on PyPI is an unrelated package
 ```
 
 ### Fission: Critical Mass
@@ -49,7 +50,7 @@ from nucleon.fission.criticality import critical_mass
 
 result = critical_mass('U-235', enrichment=1.0, reflector='beryllium')
 print(f"Critical mass: {result['critical_mass_kg']:.1f} kg")
-# Critical mass: ~15 kg (reflected)
+# Critical mass: 8.2 kg (Be-reflected, simplified diffusion estimate)
 ```
 
 ### Fission: Binding Energy Curve
@@ -59,7 +60,7 @@ from nucleon.fission.binding_energy import binding_energy_per_nucleon
 
 # Fe-56: peak of the binding energy curve
 ba = binding_energy_per_nucleon(26, 56)
-print(f"Fe-56: {ba:.2f} MeV/nucleon")  # ~8.79
+print(f"Fe-56: {ba:.2f} MeV/nucleon")  # ~8.85 (SEMF; measured 8.79)
 ```
 
 ### Fusion: D-T Cross-Section
